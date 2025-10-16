@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oncology Pharmacy Course - Beginner Level</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .objective {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .objective h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .modules {
+            display: grid;
+            gap: 25px;
+        }
+
+        .module {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .module-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-header h3 {
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .module-number {
+            background: rgba(255,255,255,0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .module.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .module-content {
+            padding: 30px;
+            display: none;
+        }
+
+        .module.active .module-content {
+            display: block;
+        }
+
+        .topics {
+            list-style: none;
+        }
+
+        .topics li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .topics li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .topics li::before {
+            content: "📌";
+            margin-right: 10px;
+        }
+
+        .subtopic {
+            margin-left: 35px;
+            margin-top: 8px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .resources {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .resources h3 {
+            margin-bottom: 15px;
+        }
+
+        .resources ul {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .resources li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+
+        .resources a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .resources a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .module-header h3 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Oncology Pharmacy Course</h1>
+            <div class="subtitle">Professional Training for Pharmacists</div>
+            <div class="level-badge">LEVEL 1: BEGINNER</div>
+        </header>
+
+        <div class="objective">
+            <h2>🎯 Learning Objective</h2>
+            <p><strong>By the end of this level, pharmacists will understand the oncology system and their role within it.</strong></p>
+        </div>
+
+        <div class="modules">
+            <!-- Module 1 -->
+            <div class="module active">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h3>
+                        <span class="module-number">1</span>
+                        Introduction to Cancer
+                    </h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    <ul class="topics">
+                        <li>
+                            <strong>What is Cancer and How Does It Start?</strong>
+                            <div class="subtopic">Cancer is a group of diseases characterized by uncontrolled cell growth and division. Normal cells grow, divide, and die in an orderly fashion, but cancer cells lose this control due to DNA mutations, allowing them to multiply continuously and invade surrounding tissues.</div>
+                        </li>
+                        <li>
+                            <strong>Difference Between Benign & Malignant Tumors</strong>
+                            <div class="subtopic"><strong>Benign:</strong> Non-cancerous, localized, slow-growing, don't spread to other parts of the body</div>
+                            <div class="subtopic"><strong>Malignant:</strong> Cancerous, invasive, can metastasize (spread) to distant organs through blood or lymphatic system</div>
+                        </li>
+                        <li>
+                            <strong>Cancer Staging & Grading</strong>
+                            <div class="subtopic"><strong>Staging (TNM System):</strong> Describes extent of cancer spread - T (Tumor size), N (Lymph Node involvement), M (Metastasis). Stages range from I (localized) to IV (advanced/metastatic)</div>
+                            <div class="subtopic"><strong>Grading:</strong> Describes how abnormal cancer cells look under microscope - Grade 1 (well-differentiated) to Grade 4 (poorly differentiated/aggressive)</div>
+                        </li>
+                        <li>
+                            <strong>Solid Tumors vs Hematologic Malignancies</strong>
+                            <div class="subtopic"><strong>Solid Tumors:</strong> Form masses in organs (e.g., breast, lung, colon cancer)</div>
+                            <div class="subtopic"><strong>Hematologic Malignancies:</strong> Blood cancers that affect bone marrow and lymphatic system (e.g., leukemia, lymphoma, myeloma)</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="module">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h3>
+                        <span class="module-number">2</span>
+                        Cancer Treatment System
+                    </h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    <ul class="topics">
+                        <li>
+                            <strong>Oncology Team & Pharmacist's Role</strong>
+                            <div class="subtopic"><strong>Team Members:</strong> Medical oncologist, surgical oncologist, radiation oncologist, oncology pharmacist, oncology nurses, pathologist, radiologist, social worker, nutritionist</div>
+                            <div class="subtopic"><strong>Pharmacist's Role:</strong> Medication management, chemotherapy preparation and verification, patient counseling, monitoring for drug interactions and side effects, dose adjustments, supportive care recommendations</div>
+                        </li>
+                        <li>
+                            <strong>Types of Cancer Treatment</strong>
+                            <div class="subtopic"><strong>Surgery:</strong> Physical removal of tumor and surrounding tissue</div>
+                            <div class="subtopic"><strong>Radiation Therapy:</strong> High-energy rays to kill cancer cells</div>
+                            <div class="subtopic"><strong>Chemotherapy:</strong> Cytotoxic drugs that kill rapidly dividing cells</div>
+                            <div class="subtopic"><strong>Targeted Therapy:</strong> Drugs targeting specific molecular changes in cancer cells</div>
+                            <div class="subtopic"><strong>Immunotherapy:</strong> Treatments that boost immune system to fight cancer</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h3>
+                        <span class="module-number">3</span>
+                        Clinical Pharmacist's Role in Oncology
+                    </h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    <ul class="topics">
+                        <li>
+                            <strong>Pharmacist's Position in the Chemotherapy Cycle</strong>
+                            <div class="subtopic">Pre-treatment: Protocol verification, patient assessment, baseline labs review</div>
+                            <div class="subtopic">During treatment: Chemotherapy preparation, administration monitoring, immediate adverse reaction management</div>
+                            <div class="subtopic">Post-treatment: Follow-up monitoring, managing delayed toxicities, supportive care</div>
+                        </li>
+                        <li>
+                            <strong>Daily Responsibilities in Clinical Pharmacy</strong>
+                            <div class="subtopic">Order verification and protocol compliance checking</div>
+                            <div class="subtopic">Dose calculations and adjustments based on renal/hepatic function, BSA</div>
+                            <div class="subtopic">Drug interaction screening</div>
+                            <div class="subtopic">Patient education and counseling</div>
+                            <div class="subtopic">Monitoring laboratory values and vital signs</div>
+                            <div class="subtopic">Managing side effects and supportive care medications</div>
+                        </li>
+                        <li>
+                            <strong>Documentation & Medication Review</strong>
+                            <div class="subtopic">Maintaining accurate patient medication profiles</div>
+                            <div class="subtopic">Documenting interventions and recommendations</div>
+                            <div class="subtopic">Participating in multidisciplinary rounds</div>
+                            <div class="subtopic">Ensuring regulatory compliance with chemotherapy standards</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 4 -->
+            <div class="module">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h3>
+                        <span class="module-number">4</span>
+                        Chemotherapy Basics
+                    </h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    <ul class="topics">
+                        <li>
+                            <strong>Cytotoxic Drugs Concept</strong>
+                            <div class="subtopic">Cytotoxic drugs are medications that kill or damage rapidly dividing cells, including cancer cells</div>
+                            <div class="subtopic">They work by interfering with DNA replication, cell division, or cellular metabolism</div>
+                            <div class="subtopic">Main classes: Alkylating agents, antimetabolites, anthracyclines, plant alkaloids, topoisomerase inhibitors</div>
+                            <div class="subtopic">Limited selectivity means they also affect normal rapidly dividing cells (bone marrow, GI tract, hair follicles)</div>
+                        </li>
+                        <li>
+                            <strong>Treatment Cycle & Regimen</strong>
+                            <div class="subtopic"><strong>Cycle:</strong> Complete course of chemotherapy treatment followed by recovery period (typically 14, 21, or 28 days)</div>
+                            <div class="subtopic"><strong>Regimen:</strong> Specific combination of drugs, doses, schedule, and route of administration (e.g., FOLFOX, AC-T, R-CHOP)</div>
+                            <div class="subtopic">Cycles are repeated multiple times to maximize cancer cell kill while allowing normal cells to recover</div>
+                        </li>
+                        <li>
+                            <strong>Treatment Lines: 1st, 2nd, 3rd Line</strong>
+                            <div class="subtopic"><strong>First-line (1L):</strong> Initial standard treatment with best evidence for efficacy</div>
+                            <div class="subtopic"><strong>Second-line (2L):</strong> Treatment given when cancer progresses or doesn't respond to first-line therapy</div>
+                            <div class="subtopic"><strong>Third-line (3L) and beyond:</strong> Subsequent treatments after failure of previous lines</div>
+                            <div class="subtopic">Each subsequent line typically has lower response rates and different drug combinations</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="resources">
+                <h3>📚 Trusted Resources for Further Learning</h3>
+                <ul>
+                    <li>🔹 <a href="https://www.cancer.gov/" target="_blank">National Cancer Institute (NCI)</a> - Comprehensive cancer information</li>
+                    <li>🔹 <a href="https://www.nccn.org/" target="_blank">NCCN Guidelines</a> - Clinical practice guidelines in oncology</li>
+                    <li>🔹 <a href="https://www.asco.org/" target="_blank">American Society of Clinical Oncology (ASCO)</a></li>
+                    <li>🔹 <a href="https://www.hopa.org/" target="_blank">Hematology/Oncology Pharmacy Association (HOPA)</a></li>
+                    <li>🔹 <a href="https://www.cancer.org/" target="_blank">American Cancer Society</a></li>
+                </ul>
+            </div>
+            <p style="margin-top: 30px; opacity: 0.9;">© 2025 Oncology Pharmacy Education Program</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleModule(header) {
+            const module = header.parentElement;
+            const allModules = document.querySelectorAll('.module');
+            
+            allModules.forEach(m => {
+                if (m !== module) {
+                    m.classList.remove('active');
+                }
+            });
+            
+            module.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modules = document.querySelectorAll('.module-header');
+            modules.forEach(module => {
+                module.style.cursor = 'pointer';
+            });
+        });
+    </script>
+</body>
+</html>
